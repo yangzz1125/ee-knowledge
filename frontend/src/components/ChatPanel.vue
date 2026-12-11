@@ -173,7 +173,7 @@ defineExpose({
     </div>
 
     <form class="composer" @submit.prevent="ask(question)">
-      <textarea ref="input" v-model="question" rows="1" maxlength="500" placeholder="问问 AI 助教，Enter 发送，Shift+Enter 换行"
+      <textarea ref="input" v-model="question" rows="1" maxlength="500" placeholder="问问 AI 助教，Enter 发送" title="Enter 发送，Shift+Enter 换行"
                 aria-label="向 AI 课程助教提问" @keydown="onKeydown"></textarea>
       <button v-if="streaming" type="button" class="send-button stop" aria-label="停止回答" title="停止" @click="stop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /></svg>

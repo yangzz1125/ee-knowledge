@@ -1,26 +1,28 @@
-/* 场域：纸面底色 + 半透明白色浮层。只有浅色一套配色，章节颜色见 src/palette.js。 */
+/* 场域：深海军蓝星空底 + 半透明深色浮层，画面静止、光效克制，适合投影和大屏演示。
+   只有深色一套配色，章节颜色见 src/palette.js。 */
 :root {
-  color-scheme: light;
-  --paper: #f5f4ef;
-  --surface: rgba(255, 255, 254, 0.78);
-  --surface-strong: rgba(255, 255, 254, 0.94);
-  --line: rgba(54, 59, 71, 0.12);
-  --line-strong: rgba(54, 59, 71, 0.22);
-  --hover: rgba(54, 59, 71, 0.06);
-  --ink: #2b2f38;
-  --ink-2: #5d6371;
-  --ink-3: #8c919c;
-  --accent: #363b47;
-  --on-accent: #f7f6f2;
-  --link: #3b55c4;
-  --danger: #c2414f;
-  --ok: #2f9e6e;
-  --shadow: 0 10px 32px rgba(40, 44, 56, 0.1), 0 1px 2px rgba(40, 44, 56, 0.06);
+  color-scheme: dark;
+  --space: #0b1428;
+  --surface: rgba(17, 26, 50, 0.82);
+  --surface-strong: rgba(15, 23, 45, 0.93);
+  --field: rgba(150, 175, 240, 0.06);
+  --line: rgba(150, 175, 240, 0.16);
+  --line-strong: rgba(150, 175, 240, 0.32);
+  --hover: rgba(150, 175, 240, 0.09);
+  --ink: #dfe5f5;
+  --ink-2: #a3adcc;
+  --ink-3: #7883a3;
+  --accent: #4f78e0;
+  --on-accent: #ffffff;
+  --link: #8fb0ff;
+  --danger: #f07386;
+  --ok: #4cc99a;
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
   --radius: 14px;
   --radius-sm: 9px;
   --gap: 16px;
-  --rail-w: 252px;
-  --drawer-w: 412px;
+  --rail-w: 268px;
+  --drawer-w: 360px;
   --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
   --font-display: "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
 }
@@ -33,8 +35,8 @@ body {
   margin: 0;
   overflow: hidden;
   color: var(--ink);
-  background: var(--paper);
-  font: 14px/1.6 var(--font);
+  background: var(--space);
+  font: 15px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 button, input, textarea { font: inherit; color: inherit; }
@@ -60,15 +62,42 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   background: var(--c);
 }
 
-/* ---------- 画布 ---------- */
-.app { position: fixed; inset: 0; overflow: hidden; }
-.graph-canvas, .graph-placeholder { position: absolute; inset: 0; }
-.graph-canvas, .graph-placeholder { background: var(--paper); }
+/* ---------- 画布：淡星云渐变 + 两层静止星点 ---------- */
+.app {
+  position: fixed; inset: 0; overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 22% 28%, rgba(79, 120, 224, 0.1), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 78% 72%, rgba(120, 100, 200, 0.07), transparent 70%),
+    radial-gradient(ellipse at center, #101c38 0%, var(--space) 75%);
+}
+.app::before, .app::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-repeat: repeat;
+}
+.app::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 130px 80px, rgba(200, 215, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 70px 160px, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.2px 1.2px at 190px 190px, rgba(180, 200, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 240px 50px, rgba(255, 255, 255, 0.45), transparent 60%);
+  background-size: 260px 220px;
+  opacity: 0.35;
+}
+.app::after {
+  background-image:
+    radial-gradient(1.6px 1.6px at 60px 90px, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(1.4px 1.4px at 300px 260px, rgba(190, 210, 255, 0.8), transparent 60%),
+    radial-gradient(1.8px 1.8px at 420px 120px, rgba(230, 200, 255, 0.75), transparent 60%);
+  background-size: 480px 380px;
+  opacity: 0.4;
+}
+.graph-canvas, .graph-placeholder { position: absolute; inset: 0; z-index: 1; }
 .boot { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; }
 .boot p { margin: 0; color: var(--ink-2); }
 .boot strong { font-size: 18px; }
 .boot-orb {
-  width: 12px; height: 12px; border-radius: 50%;
+  width: 14px; height: 14px; border-radius: 50%;
   background: var(--accent);
   animation: breathe 1.6s ease-in-out infinite;
 }
@@ -85,10 +114,10 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .topbar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.brand-mark { width: 36px; height: 36px; color: var(--accent); stroke-width: 1.3; }
-.brand-mark circle { fill: var(--accent); }
-.brand strong { display: block; font: 700 22px/1.1 var(--font-display); letter-spacing: 0.12em; }
-.brand span { color: var(--ink-2); font-size: 12px; letter-spacing: 0.04em; }
+.brand-mark { width: 38px; height: 38px; color: #7f9df0; stroke-width: 1.3; }
+.brand-mark circle { fill: #a9bdf5; }
+.brand strong { display: block; font: 700 23px/1.1 var(--font-display); letter-spacing: 0.12em; }
+.brand span { color: var(--ink-2); font-size: 13px; letter-spacing: 0.04em; }
 
 .top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 .pill-button {
@@ -123,7 +152,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   outline: none;
 }
 .search input::placeholder { color: var(--ink-3); }
-.search input:focus { border-color: var(--line-strong); box-shadow: var(--shadow), 0 0 0 4px rgba(59, 85, 196, 0.1); }
+.search input:focus { border-color: rgba(127, 157, 240, 0.6); box-shadow: var(--shadow), 0 0 0 3px rgba(127, 157, 240, 0.16); }
 .search kbd {
   position: absolute; right: 14px; top: 10px;
   padding: 1px 7px;
@@ -155,27 +184,28 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   overflow: auto;
   padding: 14px 10px 12px;
 }
-.panel-title { margin: 4px 8px 8px; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+.panel-title { margin: 4px 8px 8px; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; }
 .panel-title + .chapter-list { margin-bottom: 14px; }
 .chapter-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .chapter-button {
   display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 10px;
+  line-height: 1.35;
   width: 100%; padding: 8px 8px;
   border: 1px solid transparent; border-radius: var(--radius-sm);
   background: none; text-align: left;
 }
 .chapter-button:hover { background: var(--hover); }
-.chapter-button.active { border-color: color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.chapter-button.active { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 15%, transparent); }
 .chapter-orb { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-.chapter-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapter-name small { margin-right: 6px; color: var(--ink-3); font-size: 13px; }
 .count { color: var(--ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
-.chapter-desc { margin: 2px 8px 8px 30px; color: var(--ink-2); font-size: 12px; line-height: 1.55; }
+.chapter-desc { margin: 2px 8px 8px 30px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
 .type-list { display: grid; gap: 2px; }
 .type-button {
   display: flex; align-items: center; gap: 8px;
   padding: 7px 8px;
   border: 1px solid transparent; border-radius: var(--radius-sm);
-  background: none; text-align: left; font-size: 13px;
+  background: none; text-align: left; font-size: 14px;
 }
 .type-mark { flex: none; width: 9px; height: 9px; border: 1.5px solid var(--ink-3); border-radius: 50%; }
 .type-button .count { margin-left: auto; }
@@ -196,7 +226,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 }
 .focus-banner span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .text-button { flex: none; padding: 4px 10px; border: 0; border-radius: 999px; background: none; color: var(--link); font-size: 13px; }
-.text-button:hover { background: rgba(59, 85, 196, 0.08); }
+.text-button:hover { background: var(--hover); }
 
 /* ---------- 右侧抽屉 ---------- */
 .drawer {
@@ -227,19 +257,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* 知识点卡片 */
 .entity-card { display: grid; gap: 18px; padding: 20px 22px 24px; }
-.entity-head { border-top: 3px solid var(--c); margin: -20px -22px 0; padding: 18px 22px 0; }
-.entity-kind { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-2); font-size: 12px; }
+.entity-head {
+  margin: -20px -22px 0; padding: 18px 22px 16px;
+  border-top: 3px solid var(--c);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, transparent), transparent);
+}
+.entity-kind { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-2); font-size: 13px; }
 .entity-kind .sep { color: var(--ink-3); }
-.entity-head h2 { margin: 8px 0 2px; font: 700 28px/1.25 var(--font-display); letter-spacing: 0.02em; }
+.entity-head h2 { margin: 8px 0 2px; font: 700 29px/1.25 var(--font-display); letter-spacing: 0.02em; }
 .aliases { margin: 0; color: var(--ink-3); font-size: 12px; }
-.summary { margin: 10px 0 0; color: var(--ink-2); font-size: 15px; }
+.summary { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; }
 
 .formula-card {
   padding: 18px 14px;
   overflow-x: auto;
-  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--c) 5%, #fff);
+  background: color-mix(in srgb, var(--c) 7%, rgba(8, 14, 30, 0.6));
 }
 .formula { color: var(--ink); font-size: 1.22em; }
 .formula .katex-display { margin: 0; }
@@ -249,23 +283,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .quantity-row div {
   padding: 10px 12px;
   border: 1px solid var(--line); border-radius: 10px;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--field);
 }
 .quantity-row small { display: block; color: var(--ink-3); font-size: 11px; }
 .quantity-row span { font-size: 16px; font-weight: 600; }
 .symbol { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
 
-.block h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; color: var(--ink-3); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+.block h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; color: var(--ink-3); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; }
 .block h3 small { color: var(--ink-3); font-weight: 400; letter-spacing: 0; }
 .block p { margin: 0; color: var(--ink); }
 .points, .steps { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .points li::marker { color: var(--c); }
 .steps li::marker { color: var(--ink-2); font-weight: 700; }
-.misconceptions { padding: 12px 14px; border-radius: 10px; background: rgba(194, 65, 79, 0.05); border: 1px solid rgba(194, 65, 79, 0.2); }
+.misconceptions { padding: 12px 14px; border-radius: 10px; background: rgba(255, 107, 129, 0.07); border: 1px solid rgba(255, 107, 129, 0.28); }
 .misconceptions h3 { color: var(--danger); }
 .misconceptions li::marker { color: var(--danger); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags span { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.6); font-size: 13px; }
+.tags span { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); font-size: 13px; }
 
 .variable-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .variable-table td { padding: 8px 8px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
@@ -281,9 +315,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .neighbor {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 5px 12px 5px 10px;
-  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--c) 6%, #fff);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
   font-size: 13px;
 }
 .neighbor .dot { width: 7px; height: 7px; }
@@ -298,15 +332,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   background: var(--accent);
   color: var(--on-accent); font-weight: 600;
 }
-.primary-button:hover { background: #22262e; }
+.primary-button:hover { filter: brightness(1.12); }
 .primary-button:disabled { opacity: 0.5; }
 .ghost-button {
   height: 36px; padding: 0 14px;
   border: 1px solid var(--line); border-radius: 9px;
-  background: rgba(255, 255, 255, 0.6); color: var(--ink);
+  background: var(--field); color: var(--ink);
   font-size: 13px;
 }
-.ghost-button:hover { border-color: var(--line-strong); background: #fff; }
+.ghost-button:hover { border-color: var(--line-strong); background: var(--hover); }
 
 /* 学习路径 */
 .path-form { display: grid; gap: 10px; padding: 20px 22px 18px; border-bottom: 1px solid var(--line); }
@@ -316,11 +350,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .picker input {
   height: 40px; padding: 0 12px;
   border: 1px solid var(--line); border-radius: 9px;
-  background: #fff;
+  background: var(--field);
   outline: none;
 }
-.picker input:focus { border-color: var(--line-strong); box-shadow: 0 0 0 3px rgba(59, 85, 196, 0.1); }
-.picker input.chosen { border-color: rgba(47, 158, 110, 0.5); }
+.picker input:focus { border-color: rgba(124, 156, 255, 0.55); box-shadow: 0 0 0 3px rgba(124, 156, 255, 0.15); }
+.picker input.chosen { border-color: rgba(61, 220, 151, 0.55); }
 .picker-results { left: 48px; }
 .picker-option {
   display: flex; align-items: center; gap: 8px;
@@ -347,9 +381,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .path-entity {
   display: flex; align-items: center; gap: 9px;
   width: 100%; padding: 9px 12px;
-  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line));
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--c) 6%, #fff);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
   text-align: left; font-weight: 600;
 }
 .path-entity:hover { border-color: var(--c); }
@@ -360,7 +394,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   background: var(--hover); color: var(--ink-2);
   font-size: 11px; font-variant-numeric: tabular-nums;
 }
-.path-link { margin-left: 21px; padding: 8px 0 8px 20px; border-left: 2px solid var(--line-strong); }
+.path-link { margin-left: 21px; padding: 8px 0 8px 20px; border-left: 2px solid rgba(124, 156, 255, 0.45); }
 .path-link.reversed { border-left-style: dashed; }
 .path-link .relation { color: var(--ink); font-size: 13px; font-weight: 600; }
 .path-link small { display: block; color: var(--ink-3); font-size: 12px; }
@@ -390,13 +424,13 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .examples button {
   padding: 6px 12px;
   border: 1px solid var(--line); border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6); color: var(--ink-2); font-size: 13px;
+  background: var(--field); color: var(--ink-2); font-size: 13px;
 }
 .examples button:hover { border-color: var(--line-strong); color: var(--ink); }
 .bubble { max-width: 92%; margin: 0; padding: 10px 14px; border-radius: 14px; overflow-wrap: anywhere; }
 .bubble.user { align-self: flex-end; background: var(--accent); color: var(--on-accent); white-space: pre-wrap; border-bottom-right-radius: 4px; }
-.bubble.assistant { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
-.bubble.error { border-color: rgba(194, 65, 79, 0.45); color: var(--danger); }
+.bubble.assistant { align-self: flex-start; background: var(--field); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.bubble.error { border-color: rgba(255, 107, 129, 0.5); color: var(--danger); }
 .bubble p { margin: 0; }
 .streaming { white-space: pre-wrap; color: var(--ink-2); }
 .markdown > :first-child { margin-top: 0; }
@@ -415,14 +449,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   display: flex; align-items: flex-end; gap: 8px;
   margin: 0 12px 12px; padding: 6px 6px 6px 14px;
   border: 1px solid var(--line); border-radius: 14px;
-  background: #fff;
+  background: var(--field);
 }
 .composer textarea {
   flex: 1; max-height: 120px; padding: 8px 0;
   border: 0; background: none; outline: none; resize: none;
 }
 .composer textarea::placeholder { color: var(--ink-3); }
-.composer:focus-within { border-color: var(--line-strong); box-shadow: 0 0 0 3px rgba(59, 85, 196, 0.08); }
+.composer:focus-within { border-color: rgba(124, 156, 255, 0.55); box-shadow: 0 0 0 3px rgba(124, 156, 255, 0.12); }
 .send-button {
   flex: none; display: grid; place-items: center;
   width: 36px; height: 36px; padding: 0;
@@ -451,7 +485,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 
 /* ---------- 窄屏 ---------- */
 @media (max-width: 1180px) {
-  :root { --drawer-w: 380px; --rail-w: 232px; }
+  :root { --drawer-w: 340px; --rail-w: 244px; }
   .hint { display: none; }
   .status { display: none; }
 }

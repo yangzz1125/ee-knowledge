@@ -58,7 +58,7 @@ frontend/                Vue 3 + Vite，构建产物在 dist/（不入库）
     ├── palette.js       章节颜色（节点和界面都按章节取色）
     ├── graph/
     │   ├── model.js     实体/关系 → 节点/连线，高亮规则
-    │   └── graph2d.js   图谱渲染（force-graph），Obsidian 式交互
+    │   └── graph2d.js   图谱渲染（force-graph）：节点光晕、渐变连线、流动光点
     ├── components/
     │   ├── GraphCanvas.vue   挂载图谱渲染器，镜头对焦
     │   ├── SearchBox.vue     搜索与键盘选择
@@ -68,7 +68,7 @@ frontend/                Vue 3 + Vite，构建产物在 dist/（不入库）
     │   ├── EntityPicker.vue  路径起终点选择框
     │   └── ChatPanel.vue     右侧栏 AI 助教页签：流式回答与页面内历史
     ├── lib/             Markdown 安全渲染、KaTeX 公式渲染
-    └── styles/main.css  纸面配色与浮层样式
+    └── styles/main.css  深色星空配色与浮层样式
 tests/
 ├── test_api.py          接口自检
 └── rag_eval.py          检索与引用识别评测
@@ -239,7 +239,7 @@ POST /api/ai/ask/stream  通过 SSE 流式返回回答
 - [x] 课程知识数据：127 实体 / 232 关系（其中 75 条跨章节），覆盖 6 章、全部 6 种实体类型和 9 种关系类型
 - [x] 按 6 个章节补充 50 个知识点与 122 条关系，完善场论基础、静态场、时变场和电磁波知识
 - [x] 章节对齐教材（叶齐政、陈德智《电磁场》）九章，新增绪论、静态场的边值问题、准静态场三章，补充 96 个知识点与 177 条关系，共 223 实体 / 409 关系（其中 139 条跨章节）
-- [x] 知识图谱前端（Vue 3 + Vite）：Obsidian 式关系图谱、按章节上色、搜索、详情、邻居、SSE 问答和页面内历史
+- [x] 知识图谱前端（Vue 3 + Vite）：深色星空关系图谱、按章节上色、搜索、详情、邻居、SSE 问答和页面内历史
 - [x] 路径探索：图上点亮路径，镜头可沿路径飞行
 - [x] DeepSeek AI 客户端（OpenAI Responses 协议）
 - [x] 当前页面内最多 10 轮连续问答

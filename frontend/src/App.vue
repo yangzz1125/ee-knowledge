@@ -116,7 +116,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
     </div>
 
     <!-- 用 v-show：关掉侧栏或切到别的页签时，AI 对话和正在生成的回答都保留。 -->
-    <aside v-show="store.panel" class="drawer glass-strong" aria-label="知识点、学习路径与 AI 助教">
+    <aside v-show="store.panel && store.status === 'online'" class="drawer glass-strong" aria-label="知识点、学习路径与 AI 助教">
       <div class="drawer-tabs" role="tablist">
         <button type="button" role="tab" :aria-selected="store.panel === 'detail'" :class="{ active: store.panel === 'detail' }"
                 :disabled="!store.selectedId" @click="store.panel = 'detail'">知识点</button>
@@ -140,7 +140,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
       <button type="button" class="round-button" title="回到全景" aria-label="回到全景" @click="backToOverview">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5" /></svg>
       </button>
-      <p class="hint">拖动画布平移 · 拖动节点 · 滚轮缩放 · 点击节点查看详情</p>
+      <p class="hint">拖动画布平移 · 滚轮放大显示全部知识点 · 点击节点查看详情</p>
     </div>
 
     <div class="toast" :class="{ show: store.toast }" role="status" aria-live="polite">{{ store.toast }}</div>

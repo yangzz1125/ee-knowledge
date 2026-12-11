@@ -55,11 +55,13 @@ function unmount() {
 function stopTour() {
   tourTimers.forEach(clearTimeout);
   tourTimers = [];
+  renderer?.setParticles(false);
 }
 
 /** 镜头沿学习路径逐个经过各个知识点，最后退回能看到整条路径的位置。 */
 function tour(ids) {
   stopTour();
+  renderer?.setParticles(true);
   renderer?.setInsets(overlayInsets());
   ids.forEach((id, index) => {
     tourTimers.push(setTimeout(() => renderer?.focusNode(id, 1100), index * 1700));
@@ -123,10 +125,16 @@ function refocus() {
   else renderer.fitAll();
 }
 
-// flush: "post"：等抽屉等浮层渲染出来，再按它们的实际位置对焦。
-watch(() => store.selectedId, id => { if (id) refocus(); }, { flush: "post" });
-watch(() => store.path, path => { if (path) refocus(); }, { flush: "post" });
-watch(() => store.citedIds, ids => { if (ids.length) refocus(); }, { flush: "post" });
+// 选中知识点会同时打开抽屉。到下一帧抽屉才有尺寸，这时再按浮层的实际位置对焦，
+// 否则镜头按没有抽屉的画布居中，选中的节点会落到抽屉下面。
+const refocusNextFrame = () => requestAnimationFrame(refocus);
+watch(() => store.selectedId, id => { if (id) refocusNextFrame(); }, { flush: "post" });
+watch(() => store.path, path => {
+  // 换了或清掉路径，上一条路径的飞行和光点都停下。
+  stopTour();
+  if (path) refocusNextFrame();
+}, { flush: "post" });
+watch(() => store.citedIds, ids => { if (ids.length) refocusNextFrame(); }, { flush: "post" });
 // 章节视图换掉图上的节点并重新排布，布局成形后渲染器回调 refocus。
 watch(() => store.chapterId, id => renderer?.setView(id ? chapterView(id) : null));
 

@@ -1,6 +1,9 @@
 import { chapterColor } from "../palette.js";
 import { relationKey } from "../store.js";
 
+// 关联最多的这些知识点是课程主干：全景只画它们并常显名字，其余放大或聚焦时才出现。
+const CORE_COUNT = 40;
+
 /**
  * 把接口返回的实体和关系转成力导向库要的 nodes / links。
  * 每次创建渲染器都要新建一份：库会直接改写节点坐标和连线的 source/target。
@@ -12,6 +15,9 @@ export function buildGraphData(entities, relations, chapters, directedRelations)
     degree.set(target, (degree.get(target) || 0) + 1);
   });
   const chapterOrder = new Map(chapters.map(chapter => [chapter.id, chapter.order]));
+  const core = new Set(
+    [...degree.entries()].sort((a, b) => b[1] - a[1]).slice(0, CORE_COUNT).map(([id]) => id),
+  );
 
   const nodes = entities.map(entity => ({
     id: entity.id,
@@ -19,6 +25,7 @@ export function buildGraphData(entities, relations, chapters, directedRelations)
     type: entity.type,
     color: chapterColor(chapterOrder.get(entity.chapter_id)),
     degree: degree.get(entity.id) || 0,
+    core: core.has(entity.id),
     // 半径按关联数的平方根增长：关键节点明显更大，又不会大到压住邻居。
     radius: 2 + Math.sqrt(degree.get(entity.id) || 0) * 1.8,
   }));
