@@ -46,6 +46,19 @@ CASES: list[tuple[str, list[str]]] = [
     ("变化的磁场为什么能产生电场", ["faraday-law"]),
     ("电磁场的能量怎么流动", ["poynting-vector", "poynting-theorem"]),
     ("平行板电容器的电容和什么有关", ["parallel-plate-capacitor"]),
+    ("电位这样的空间标量函数叫什么", ["scalar-field"]),
+    ("如何把两次旋度运算化为拉普拉斯算子", ["curl-curl-identity"]),
+    ("极化强度和电位移怎么联系", ["electric-displacement-polarization-relation"]),
+    ("导体静电平衡时内部电场和电位有什么特点", ["conductor-electrostatic-equilibrium"]),
+    ("流过曲面的电流怎样由电流密度计算", ["current-density-integral"]),
+    ("不同电导率介质交界时哪些电流分量连续", ["steady-current-boundary-conditions"]),
+    ("磁化强度怎样影响磁感应强度", ["magnetic-constitutive-relation"]),
+    ("运动电荷受到的电场力和磁场力怎么算", ["lorentz-force-formula"]),
+    ("用复数幅值怎么求解正弦稳态电磁场", ["phasor-method"]),
+    ("界面上有面电流时磁场切向分量怎么变化", ["electromagnetic-boundary-conditions"]),
+    ("电磁波在有耗介质中衰减和相位怎么计算", ["complex-propagation-constant-formula"]),
+    ("怎样根据反射程度判断驻波比", ["standing-wave-ratio-formula"]),
+    ("良导体里的趋肤深度怎么计算", ["skin-depth-formula"]),
     ("今天天气怎么样", []),
     ("怎么做红烧肉", []),
 ]
@@ -59,7 +72,7 @@ CITATION_CASES: list[tuple[str, str, list[str]]] = [
     ("高斯定律为什么需要闭合曲面？", "「高斯定律」的通量必须穿过闭合曲面，这样才能和曲面内的电荷对应。", ["gauss-law", "electric-flux"]),  # 别名「通量」也算
     ("高斯定理是什么", "高斯定理说明电通量只由曲面内的电荷决定。", ["gauss-law", "electric-flux"]),  # 高斯定理是别名
     ("为什么高频导线电阻变大", "这是趋肤效应造成的，电流集中在导线表面。", ["skin-effect"]),
-    ("旋度和斯托克斯定理有什么联系", "「斯托克斯定理」把「旋度」的面积分转成边界环量。", ["stokes-theorem", "curl"]),
+    ("旋度和斯托克斯定理有什么联系", "「斯托克斯定理」把「旋度」的面积分转成边界环量。", ["stokes-theorem", "curl", "circulation"]),  # 「环量」是知识点名称，不加书名号也算
     ("为什么高频导线电阻变大", "因为电流只走导线表层，有效截面变小。", []),  # 没提名称，不算引用
     ("散度定理有什么用", "「散度定理」把体积分化成闭合曲面上的面积分。", ["divergence-theorem"]),  # 「散度」是「散度定理」的一部分，不算
     ("电场强度和电位是什么关系", "「电场强度」等于「电位」的负梯度。", ["electric-field-intensity", "electric-potential", "gradient"]),

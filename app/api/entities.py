@@ -22,7 +22,7 @@ def search_entities(
     chapter_ids: Annotated[
         list[str] | None, Query(description="可重复，不传表示不过滤章节")
     ] = None,
-    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    limit: Annotated[int, Query(ge=1, le=500)] = 50,
 ) -> list[SearchResult]:
     """按关键词、实体类型和章节筛选知识实体。"""
     return graph.search(
