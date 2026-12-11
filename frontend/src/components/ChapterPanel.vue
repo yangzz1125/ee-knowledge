@@ -25,7 +25,7 @@ const sortedChapters = computed(() => [...store.chapters].sort((a, b) => a.order
                 :style="{ '--c': chapterColor(chapter.order) }" :aria-pressed="store.chapterId === chapter.id"
                 @click="toggleChapter(chapter.id)">
           <span class="chapter-orb"></span>
-          <span class="chapter-name">第{{ chapter.order }}章　{{ chapter.name }}</span>
+          <span class="chapter-name"><small>第{{ chapter.order }}章</small>{{ chapter.name }}</span>
           <span class="count">{{ chapterCounts.get(chapter.id) || 0 }}</span>
         </button>
         <p v-if="store.chapterId === chapter.id" class="chapter-desc">{{ chapter.description }}</p>
@@ -41,6 +41,6 @@ const sortedChapters = computed(() => [...store.chapters].sort((a, b) => a.order
         <span class="type-mark"></span>{{ type.label }}<span class="count">{{ typeCounts.get(type.value) || 0 }}</span>
       </button>
     </div>
-    <p class="panel-foot">颜色表示章节，圆点越大关联越多 · 点章节只看这一章（淡色小点是相连的别章知识），点类型可聚焦，再点一次取消</p>
+    <p class="panel-foot">颜色表示章节，圆点越大关联越多 · 全景只显示关联最多的核心知识点，滚轮放大显示全部 · 点章节只看这一章（淡色小点是相连的别章知识），点类型可聚焦，再点一次取消</p>
   </nav>
 </template>
